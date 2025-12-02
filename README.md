@@ -11,22 +11,6 @@ Prerequisites:
 - Node.js 18+
 - A free MongoDB Atlas cluster (connection string)
 
-Setup:
-1. Install dependencies:
-- `cd client && npm install`
-- `cd ./server && npm install`
-2. Set environment variables:
-- Server: Copy `server/.env.example` to `server/.env` and set
-- `MONGODB_URI` (your Atlas connection URI)
-- `JWT_SECRET` (random string)
-- `PORT` (optional, defaults `4000`)
-- `CLIENT_URL` (default `http://localhost:5173`)
-- Client: cp client/.env.example client/.env and verify:
-- `VITE_API_BASE=http://localhost:4000/api`
-3. Run the apps:
-- Backend: `cd server && npm run dev` starts Express on `http://localhost:4000`
-- Frontend: `cd client && npm run dev` (runs Vite on `http://localhost:5173`)
-
 Features:
 - User Management (JWT)
 - Sign Up (`POST /api/auth/signup`)
