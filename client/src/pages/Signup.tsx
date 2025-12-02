@@ -22,8 +22,9 @@ export default function Signup() {
       }, authResponseSchema)
       setAuth(res.token, res.user)
       navigate('/todos')
-    } catch (err: any) {
-      alert(err?.message ?? 'Signup failed')
+    } catch (err) {
+      const msg = typeof err === 'object' && err && 'message' in err ? (err as { message?: string }).message ?? 'Signup failed' : 'Signup failed'
+      alert(msg)
     }
   }
 

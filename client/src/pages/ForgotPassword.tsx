@@ -16,8 +16,9 @@ export default function ForgotPassword() {
         body: JSON.stringify(values),
       })
       alert('If the email exists, a reset link has been sent.')
-    } catch (err: any) {
-      alert(err?.message ?? 'Request failed')
+    } catch (err) {
+      const msg = typeof err === 'object' && err && 'message' in err ? (err as { message?: string }).message ?? 'Request failed' : 'Request failed'
+      alert(msg)
     }
   }
 

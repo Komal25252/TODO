@@ -25,10 +25,10 @@ export async function apiFetch<T>(
   }
 
   if (!res.ok) {
-    throw {
-      status: res.status,
-      message: (data as any)?.message ?? res.statusText,
-    }
+    const msg = typeof data === 'object' && data !== null && 'message' in (data as Record<string, unknown>)
+      ? (data as { message?: string }).message ?? res.statusText
+      : res.statusText
+    throw { status: res.status, message: msg }
   }
 
   if (schema) {

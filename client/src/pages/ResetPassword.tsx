@@ -20,8 +20,9 @@ export default function ResetPassword() {
         body: JSON.stringify(values),
       })
       alert('Password has been reset. Please login.')
-    } catch (err: any) {
-      alert(err?.message ?? 'Reset failed')
+    } catch (err) {
+      const msg = typeof err === 'object' && err && 'message' in err ? (err as { message?: string }).message ?? 'Reset failed' : 'Reset failed'
+      alert(msg)
     }
   }
 

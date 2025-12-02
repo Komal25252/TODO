@@ -57,7 +57,10 @@ export default function Todos() {
   const onSubmit = (values: z.infer<typeof CreateSchema>) => {
     createMutation.mutate(values, {
       onSuccess: () => reset(),
-      onError: (err: any) => alert(err?.message ?? 'Create failed'),
+      onError: (err) => {
+        const msg = typeof err === 'object' && err && 'message' in err ? (err as { message?: string }).message ?? 'Create failed' : 'Create failed'
+        alert(msg)
+      },
     })
   }
 

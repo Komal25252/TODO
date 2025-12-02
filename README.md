@@ -69,3 +69,11 @@ Scripts:
     `npm run dev` (ts-node-dev) 
     `npm run build` (tsc)  
     `npm run start` (runs compiled JS)
+
+## Production Scaling
+- Deploy behind a reverse proxy with TLS termination (`nginx`, `Traefik`) and configure `CLIENT_URL` and `VITE_API_BASE` for environment-specific domains.
+- Add centralized validation via Zod schemas at the boundary; return consistent error shapes and correlation IDs; stream errors to an observability stack (e.g., `Winston` + `Loki`/`ELK`).
+- Scale the DB with proper indexes (email, userId on todos), pagination for lists, and connection pooling; consider read replicas and caching hot reads via Redis.
+- Split services when needed: auth service, todo service; expose versioned APIs (`/api/v1`) and contract using OpenAPI; use CI/CD to run tests, lint, and typecheck per service.
+- Containerize (`Docker`) and orchestrate (`Kubernetes`) for horizontal scaling; use health checks on `GET /api/health` and rolling updates.
+- Protect secrets via a secrets manager (Vault/Cloud KMS) and environment-based configs; never hardcode secrets.
